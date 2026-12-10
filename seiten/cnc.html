@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CNC-Zerspanung (Fräsen &amp; Drehen). Verfahren &amp; Fertigung | 3D DRUCK LIFE</title>
+<meta name="description" content="CNC-Fertigung: subtraktives Fräsen und Drehen für höchste Präzision und Oberflächen aus dem Vollmaterial. Metalle und Kunststoffe, enge Toleranzen, ideal als Ergänzung zum 3D-Druck.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--orange:#ff7800;--orange-dark:#eb6d00;--orange-soft:#fff1e3;--blue:#6c90fc;--blue-dark:#004fcd;--blue-soft:#e8eeff;--ink:#111;--ink-soft:#4a4a4a;--line:#e5e5e5;--paper-2:#f7f7f5;--white:#fff;--radius:8px;--shadow:0 2px 12px rgba(0,0,0,.07);--max-w:1080px;--toc-h:50px;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}html{scroll-behavior:smooth;}
+body{font-family:'Lato',sans-serif;color:var(--ink);background:var(--white);font-size:16px;line-height:1.6;}
+a{color:inherit;text-decoration:none;}img{max-width:100%;display:block;}
+.container{max-width:var(--max-w);margin:0 auto;padding:0 24px;}
+section[id]{scroll-margin-top:calc(var(--toc-h) + 12px);}
+.breadcrumb{background:var(--orange);padding:10px 0;}.breadcrumb__inner{max-width:var(--max-w);margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:rgba(255,255,255,.85);flex-wrap:wrap;}
+.breadcrumb__inner a{color:#fff;text-decoration:underline;text-underline-offset:2px;}.breadcrumb__sep{opacity:.6;}.breadcrumb__current{color:#fff;font-weight:900;}
+.hero{background:linear-gradient(180deg,#fff 0%,#fffaf4 100%);border-bottom:1px solid var(--line);}
+.hero__inner{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;max-width:var(--max-w);margin:0 auto;padding:56px 24px;}
+.hero__eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--orange-dark);margin-bottom:12px;}
+.hero__title{font-size:clamp(40px,5.2vw,58px);font-weight:900;line-height:1.03;margin-bottom:16px;}.hero__title .accent{color:var(--orange);}
+.hero__sub{font-size:17px;color:var(--ink-soft);line-height:1.6;max-width:480px;margin-bottom:22px;}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:100px;font-family:'Lato',sans-serif;font-weight:700;font-size:15px;cursor:pointer;transition:.15s;text-decoration:none;border:none;}
+.btn--orange{background:var(--orange);color:#fff;}.btn--orange:hover{background:var(--orange-dark);}
+.btn--outline{border:2px solid #b0b0b0;color:var(--ink);background:transparent;}.btn--outline:hover{border-color:var(--orange);color:var(--orange-dark);}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;}
+.trust-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid var(--line);}
+.kstat{display:flex;flex-direction:column;gap:2px;padding:10px 16px;background:var(--orange-soft);border-radius:var(--radius);flex:1;min-width:100px;max-width:175px;}
+.kstat__val{font-size:17px;font-weight:900;color:var(--orange-dark);line-height:1.1;}.kstat__lbl{font-size:11px;font-weight:700;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.06em;}
+.hero__image{border-radius:var(--radius);overflow:hidden;}.hero__image img{width:100%;height:auto;display:block;border-radius:var(--radius);}
+.toc-bar{position:sticky;top:0;z-index:100;background:var(--white);border-bottom:1px solid var(--line);box-shadow:0 1px 6px rgba(0,0,0,.05);height:var(--toc-h);}
+.toc-bar__inner{max-width:var(--max-w);margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;height:100%;}
+.toc-bar__inner::-webkit-scrollbar{display:none;}
+.toc-link{white-space:nowrap;padding:6px 13px;border-radius:100px;font-size:13px;font-weight:700;color:var(--ink-soft);cursor:pointer;transition:.12s;flex-shrink:0;text-decoration:none;}
+.toc-link:hover{background:var(--paper-2);color:var(--ink);}.toc-link.active{background:var(--orange-soft);color:var(--orange-dark);}
+.sec{padding:64px 0;}.sec--alt{padding:64px 0;background:var(--paper-2);}
+.sec-eyebrow{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--orange-dark);margin-bottom:10px;}
+.sec-title{font-size:clamp(22px,3vw,32px);font-weight:900;line-height:1.1;margin-bottom:8px;}
+.sec-sub{color:var(--ink-soft);font-size:16px;margin-bottom:36px;max-width:640px;}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;}
+.intro-text p{color:var(--ink-soft);margin-bottom:16px;}.intro-text p:last-child{margin-bottom:0;}
+.fact-stack{display:flex;flex-direction:column;gap:10px;}
+.fact{display:flex;align-items:flex-start;gap:12px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;}
+.fact__icon{width:34px;height:34px;background:var(--orange-soft);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.fact__body strong{display:block;font-size:14px;font-weight:700;margin-bottom:2px;}.fact__body span{font-size:13px;color:var(--ink-soft);}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.step{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px;position:relative;overflow:hidden;}
+.step::after{content:'';position:absolute;left:0;top:0;width:4px;height:100%;background:var(--orange);}
+.step__num{width:34px;height:34px;border-radius:50%;background:var(--orange);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;margin-bottom:12px;font-size:16px;}
+.step h3{font-size:16px;font-weight:900;margin-bottom:6px;}.step p{font-size:13px;color:var(--ink-soft);line-height:1.5;}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+.ccard{border:2px solid var(--line);border-radius:var(--radius);padding:22px 18px;background:var(--white);}
+.ccard--center{border-color:var(--orange);background:var(--orange-soft);}
+.ccard__label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:4px;}
+.ccard--center .ccard__label{color:var(--orange-dark);}
+.ccard__name{font-size:22px;font-weight:900;margin-bottom:18px;}
+.ccard__row{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:9px 0;border-bottom:1px solid var(--line);}
+.ccard__row:last-child{border-bottom:none;padding-bottom:0;}
+.ccard__key{color:var(--ink-soft);}.ccard__val{font-weight:700;display:flex;align-items:center;gap:5px;}
+.dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}.dot-g{background:#22c55e;}.dot-y{background:#f59e0b;}.dot-r{background:#ef4444;}
+.pm-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.pm-card{border:1px solid var(--line);border-radius:var(--radius);padding:24px;background:var(--white);}
+.pm-card--plus{border-top:4px solid #22c55e;}.pm-card--minus{border-top:4px solid var(--blue);}
+.pm-card h3{font-size:17px;font-weight:900;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.pm-list{list-style:none;display:flex;flex-direction:column;gap:10px;}.pm-list li{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--ink-soft);}.pm-list li svg{flex-shrink:0;margin-top:2px;}
+.chips{display:flex;flex-wrap:wrap;gap:9px;}
+.mchip{display:inline-flex;align-items:center;padding:7px 16px;border-radius:100px;font-size:14px;font-weight:700;background:var(--orange-soft);border:1px solid #ffd0a8;color:var(--orange-dark);}.mchip:hover{background:#ffe6cc;}
+.tech-table-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--line);}
+.tech-table{width:100%;border-collapse:collapse;font-size:14px;}
+.tech-table thead{background:var(--ink);color:#fff;}
+.tech-table th{padding:12px 16px;text-align:left;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap;}
+.tech-table td{padding:11px 16px;border-bottom:1px solid var(--line);color:var(--ink-soft);}
+.tech-table td:first-child{font-weight:700;color:var(--ink);}.tech-table tr:last-child td{border-bottom:none;}.tech-table tr:hover td{background:var(--paper-2);}
+.tval{display:inline-block;background:var(--orange-soft);color:var(--orange-dark);border-radius:4px;padding:2px 8px;font-size:12px;font-weight:700;}
+.blog-link-box{background:var(--blue-soft);border:1px solid #c0cffe;border-radius:var(--radius);padding:16px 20px;margin-top:20px;display:flex;align-items:flex-start;gap:14px;}
+.blog-link-box svg{flex-shrink:0;color:var(--blue-dark);margin-top:2px;}.blog-link-box p{font-size:14px;color:var(--ink-soft);}
+.use-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;}
+.ucard{border:1px solid var(--line);border-radius:var(--radius);padding:22px;background:var(--white);display:flex;flex-direction:column;gap:10px;transition:.15s;}
+.ucard:hover{box-shadow:var(--shadow);transform:translateY(-2px);}
+.ucard__icon{width:46px;height:46px;background:var(--orange-soft);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--orange-dark);}
+.ucard__title{font-size:16px;font-weight:900;}.ucard p{font-size:14px;color:var(--ink-soft);line-height:1.5;}
+.callout{background:var(--blue-soft);border-left:4px solid var(--blue-dark);border-radius:0 var(--radius) var(--radius) 0;padding:24px 28px;}
+.callout__title{font-size:17px;font-weight:900;color:var(--blue-dark);margin-bottom:10px;}
+.callout p{color:var(--ink-soft);font-size:15px;line-height:1.65;margin-bottom:14px;}
+.callout__links{display:flex;flex-wrap:wrap;gap:8px;}
+.callout__link{display:inline-block;padding:7px 15px;background:var(--white);border:1.5px solid var(--blue);border-radius:100px;font-size:13px;font-weight:700;color:var(--blue-dark);}.callout__link:hover{background:var(--blue-soft);}
+.faq-group-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);padding:20px 0 6px;border-top:1px solid var(--line);margin-top:12px;}
+.faq-group-label:first-child{border-top:none;padding-top:0;margin-top:0;}
+.faq-list{display:flex;flex-direction:column;gap:8px;max-width:860px;}
+.faq-item{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--white);}
+.faq-q{width:100%;background:none;border:none;text-align:left;padding:17px 20px;font-family:'Lato',sans-serif;font-size:15px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--ink);}
+.faq-q:hover{background:var(--paper-2);}.faq-q[aria-expanded="true"]{background:var(--orange-soft);color:var(--orange-dark);}
+.faq-icon{flex-shrink:0;transition:transform .2s;}.faq-q[aria-expanded="true"] .faq-icon{transform:rotate(45deg);}
+.faq-a{display:none;padding:0 20px 16px;font-size:14px;color:var(--ink-soft);line-height:1.65;}.faq-a a{color:var(--orange-dark);text-decoration:underline;font-weight:700;}
+.cta-wrap{padding:64px 0;background:var(--paper-2);}
+.cta-split{display:grid;grid-template-columns:1fr 1fr;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);}
+.cta-left{background:var(--orange);padding:48px 40px;display:flex;flex-direction:column;gap:14px;justify-content:center;}
+.cta-left__eyebrow{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.7);}
+.cta-left__title{font-size:clamp(20px,2.5vw,28px);font-weight:900;color:#fff;line-height:1.2;}.cta-left__text{font-size:15px;color:rgba(255,255,255,.9);}
+.btn--white{background:#fff;color:var(--orange-dark);}.btn--white-outline{border:2px solid rgba(255,255,255,.65);color:#fff;background:transparent;}
+.cta-right{background:var(--white);padding:48px 40px;display:flex;flex-direction:column;gap:16px;justify-content:center;border-left:1px solid var(--line);}
+.cta-right__label{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);}
+.contact-row{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--ink-soft);}.contact-row a{color:var(--orange-dark);font-weight:700;}
+.contact-icon{width:34px;height:34px;background:var(--orange-soft);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--orange-dark);flex-shrink:0;}
+@media(max-width:820px){.hero__inner{grid-template-columns:1fr;padding:40px 24px;}.hero__image{order:-1;}.intro-grid,.compare-grid,.pm-grid{grid-template-columns:1fr;}.steps{grid-template-columns:repeat(2,1fr);}.cta-split{grid-template-columns:1fr;}.cta-right{border-left:none;border-top:1px solid var(--line);}.sec,.sec--alt{padding:40px 0;}}
+</style>
+</head>
+<body>
+<nav class="breadcrumb"><div class="breadcrumb__inner">
+  <a href="https://www.3ddrucklife.de" target="_parent">Start</a><span class="breadcrumb__sep">/</span>
+  <a href="https://www.3ddrucklife.de/verfahren" target="_parent">Verfahren</a><span class="breadcrumb__sep">/</span>
+  <span class="breadcrumb__current">CNC</span>
+</div></nav>
+<header class="hero"><div class="hero__inner">
+  <div>
+    <div class="hero__eyebrow">Verfahren · Konventionell · CNC</div>
+    <h1 class="hero__title">CNC: höchste <span class="accent">Präzision</span> aus dem Vollen.</h1>
+    <p class="hero__sub">CNC-Fräsen und -Drehen ist das etablierte, subtraktive Fertigungsverfahren: Aus einem Vollmaterial-Block wird das Bauteil computergesteuert herausgearbeitet. Für höchste Maßhaltigkeit, beste Oberflächen und voll belastbare Metall- und Kunststoffteile, ideal als Ergänzung zum 3D-Druck.</p>
+    <div class="trust-row">
+      <div class="kstat"><span class="kstat__val">bis ±0,01 mm</span><span class="kstat__lbl">Toleranz</span></div>
+      <div class="kstat"><span class="kstat__val">Vollmaterial</span><span class="kstat__lbl">voll dicht</span></div>
+      <div class="kstat"><span class="kstat__val">Metall &amp; Kunststoff</span><span class="kstat__lbl">Werkstoffe</span></div>
+      <div class="kstat"><span class="kstat__val">beste</span><span class="kstat__lbl">Oberfläche</span></div>
+    </div>
+    <div class="btn-row">
+      <a href="https://www.3ddrucklife.de/preisrechner" class="btn btn--orange" target="_parent">➜ Preis berechnen</a>
+      <a href="mailto:info@3ddrucklife.de?subject=Beratungsanfrage CNC" class="btn btn--outline">Beratung anfragen</a>
+    </div>
+  </div>
+  <div class="hero__image">
+    <img src="https://static.wixstatic.com/media/895e1e_13d47b64c6bc4747b2c073872fc9195d~mv2.jpg/v1/fill/w_900,h_900,al_c,q_85,enc_auto/895e1e_13d47b64c6bc4747b2c073872fc9195d~mv2.jpg" alt="CNC-Zerspanung Bauteil – 3D DRUCK LIFE" loading="eager" width="900" height="900">
+  </div>
+</div></header>
+<nav class="toc-bar" id="toc-bar"><div class="toc-bar__inner">
+  <a href="#verfahren" class="toc-link" data-s="verfahren">Verfahren</a>
+  <a href="#prinzip" class="toc-link" data-s="prinzip">Funktionsprinzip</a>
+  <a href="#arten" class="toc-link" data-s="arten">Verfahrensarten</a>
+  <a href="#vergleich" class="toc-link" data-s="vergleich">Vergleich</a>
+  <a href="#vorteile" class="toc-link" data-s="vorteile">Vorteile &amp; Grenzen</a>
+  <a href="#materialien" class="toc-link" data-s="materialien">Materialien</a>
+  <a href="#techdaten" class="toc-link" data-s="techdaten">Techn. Daten</a>
+  <a href="#oberflaeche" class="toc-link" data-s="oberflaeche">Oberflächen</a>
+  <a href="#anwendungen" class="toc-link" data-s="anwendungen">Anwendungen</a>
+  <a href="#grenzen" class="toc-link" data-s="grenzen">Wann nicht CNC?</a>
+  <a href="#faq" class="toc-link" data-s="faq">FAQ</a>
+</div></nav>
+<section id="verfahren" class="sec"><div class="container">
+  <div class="sec-eyebrow">Grundlagen</div>
+  <h2 class="sec-title">Was ist CNC-Fertigung?</h2>
+  <div class="intro-grid">
+    <div class="intro-text">
+      <p>CNC steht für Computerized Numerical Control. Bei der CNC-Zerspanung wird ein Bauteil aus einem Vollmaterial-Block herausgearbeitet, computergesteuert und hochpräzise. Die beiden wichtigsten Verfahren sind das Fräsen (das Werkzeug rotiert und trägt Material ab) und das Drehen (das Werkstück rotiert, das Werkzeug schneidet).</p>
+      <p>Anders als der 3D-Druck ist CNC ein subtraktives Verfahren: Es wird Material weggenommen, nicht aufgebaut. Das Ergebnis sind voll dichte Bauteile aus dem massiven Werkstoff, mit höchster Maßhaltigkeit und sehr guten Oberflächen, in Metall wie in technischen Kunststoffen.</p>
+      <p>CNC ist kein 3D-Druck, ergänzt ihn aber ideal. Wir setzen es über unser Partnernetzwerk ein, häufig in Kombination: 3D-Druck für komplexe Geometrien, CNC für präzise Funktionsflächen und Passungen. Die passende CAD-Konstruktion liefern wir gleich mit.</p>
+    </div>
+    <div class="fact-stack">
+      <div class="fact"><div class="fact__icon">🎯</div><div class="fact__body"><strong>Höchste Präzision</strong><span>Enge Toleranzen bis in den Hundertstel-Millimeter</span></div></div>
+      <div class="fact"><div class="fact__icon">🧱</div><div class="fact__body"><strong>Vollmaterial</strong><span>Voll dichte, maximal belastbare Bauteile</span></div></div>
+      <div class="fact"><div class="fact__icon">✨</div><div class="fact__body"><strong>Beste Oberfläche</strong><span>Sehr feine Oberflächen bis zur Polierqualität</span></div></div>
+      <div class="fact"><div class="fact__icon">⚙️</div><div class="fact__body"><strong>Metall &amp; Kunststoff</strong><span>Breite Werkstoffauswahl aus dem Vollen</span></div></div>
+      <div class="fact"><div class="fact__icon">🔗</div><div class="fact__body"><strong>Ergänzt 3D-Druck</strong><span>Ideal für Funktionsflächen und Passungen</span></div></div>
+    </div>
+  </div>
+</div></section>
+<section id="prinzip" class="sec--alt"><div class="container">
+  <div class="sec-eyebrow">So funktioniert es</div>
+  <h2 class="sec-title">Vom Block zum Bauteil in vier Schritten.</h2>
+  <p class="sec-sub">Subtraktive Fertigung: Material wird gezielt abgetragen, bis das Bauteil fertig ist.</p>
+  <div class="steps">
+    <div class="step"><div class="step__num">1</div><h3>CAM-Programmierung</h3><p>Aus dem 3D-Modell werden die Werkzeugwege und Schnittdaten berechnet.</p></div>
+    <div class="step"><div class="step__num">2</div><h3>Aufspannen</h3><p>Der Rohling wird fest in die Maschine gespannt und ausgerichtet.</p></div>
+    <div class="step"><div class="step__num">3</div><h3>Zerspanen</h3><p>Fräser oder Drehmeißel trägt das Material präzise ab, oft in mehreren Aufspannungen.</p></div>
+    <div class="step"><div class="step__num">4</div><h3>Entgraten &amp; Prüfen</h3><p>Kanten säubern, Maße kontrollieren, bei Bedarf Oberfläche veredeln.</p></div>
+  </div>
+</div></section>
+<section id="arten" class="sec"><div class="container">
+  <div class="sec-eyebrow">Verfahrensarten</div>
+  <h2 class="sec-title">Fräsen, Drehen und mehr.</h2>
+  <p class="sec-sub">„CNC" ist ein Sammelbegriff für mehrere zerspanende Verfahren. Welches zum Einsatz kommt, hängt von Form, Werkstoff und geforderter Präzision ab, oft werden mehrere kombiniert.</p>
+  <div class="use-grid">
+    <div class="ucard"><div class="ucard__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg></div><div class="ucard__title">CNC-Fräsen (3-Achs)</div><p>Das rotierende Werkzeug trägt Material in X, Y und Z ab. Der Standard für prismatische Teile, Platten, Gehäuse und Aufnahmen.</p></div>
+    <div class="ucard"><div class="ucard__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="4"/></svg></div><div class="ucard__title">5-Achs-Fräsen</div><p>Zwei zusätzliche Drehachsen erreichen Hinterschnitte und schräge Flächen in einer Aufspannung, für komplexe Geometrien und höchste Genauigkeit.</p></div>
+    <div class="ucard"><div class="ucard__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="12" rx="9" ry="5"/><path d="M3 12v0M21 12v0"/></svg></div><div class="ucard__title">CNC-Drehen</div><p>Das Werkstück rotiert, das Werkzeug schneitet. Ideal für rotationssymmetrische Teile wie Wellen, Bolzen, Buchsen und Adapter.</p></div>
+    <div class="ucard"><div class="ucard__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v14"/><path d="M8 6l4-4 4 4"/><circle cx="12" cy="20" r="2"/></svg></div><div class="ucard__title">Bohren &amp; Gewinden</div><p>Präzise Bohrungen, Senkungen und geschnittene oder gefurchte Gewinde, direkt aus dem Vollmaterial, mit hoher Positionsgenauigkeit.</p></div>
+    <div class="ucard"><div class="ucard__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="10" width="18" height="4" rx="1"/><path d="M7 10V6M17 14v4"/></svg></div><div class="ucard__title">Schleifen</div><p>Für spiegelglatte Oberflächen und engste Toleranzen im µm-Bereich, etwa an Dicht- und Lagerflächen.</p></div>
+    <div class="ucard"><div class="ucard__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4 2 7L12 17l-6.5 3 2-7L2 9h7z"/></svg></div><div class="ucard__title">Draht- &amp; Senkerodieren</div><p>Funkenerosion für gehärtete Werkstoffe und filigrane Konturen, die sich mechanisch nicht fräsen lassen.</p></div>
+  </div>
+</div></section>
+<section id="vergleich" class="sec--alt"><div class="container">
+  <div class="sec-eyebrow">Verfahren im Vergleich</div>
+  <h2 class="sec-title">CNC, 3D-Druck oder Spritzguss?</h2>
+  <p class="sec-sub">CNC punktet mit Präzision und Vollmaterial. Der 3D-Druck ist bei komplexen Geometrien und ohne Werkzeug im Vorteil, der Spritzguss bei großen Serien.</p>
+  <div class="compare-grid">
+    <div class="ccard ccard--center">
+      <div class="ccard__label">Diese Seite · Subtraktiv</div>
+      <div class="ccard__name">CNC</div>
+      <div class="ccard__row"><span class="ccard__key">Präzision</span><span class="ccard__val"><span class="dot dot-g"></span>Sehr hoch</span></div>
+      <div class="ccard__row"><span class="ccard__key">Werkstoff</span><span class="ccard__val"><span class="dot dot-g"></span>Vollmaterial</span></div>
+      <div class="ccard__row"><span class="ccard__key">Komplexität</span><span class="ccard__val"><span class="dot dot-y"></span>Begrenzt</span></div>
+      <div class="ccard__row"><span class="ccard__key">Stückzahl</span><span class="ccard__val"><span class="dot dot-g"></span>Einzel bis Serie</span></div>
+      <div class="ccard__row"><span class="ccard__key">Werkzeug nötig</span><span class="ccard__val"><span class="dot dot-g"></span>Nein</span></div>
+    </div>
+    <div class="ccard">
+      <div class="ccard__label">Additiv</div>
+      <div class="ccard__name">3D-Druck</div>
+      <div class="ccard__row"><span class="ccard__key">Komplexität</span><span class="ccard__val"><span class="dot dot-g"></span>Sehr hoch</span></div>
+      <div class="ccard__row"><span class="ccard__key">Innenkanäle</span><span class="ccard__val"><span class="dot dot-g"></span>Möglich</span></div>
+      <div class="ccard__row"><span class="ccard__key">Präzision</span><span class="ccard__val"><span class="dot dot-y"></span>Verfahrensabhängig</span></div>
+      <div class="ccard__row"><span class="ccard__key">Stückzahl</span><span class="ccard__val"><span class="dot dot-g"></span>Einzel &amp; Kleinserie</span></div>
+      <div class="ccard__row"><span class="ccard__key">Werkzeug nötig</span><span class="ccard__val"><span class="dot dot-g"></span>Nein</span></div>
+    </div>
+    <div class="ccard">
+      <div class="ccard__label">Serie</div>
+      <div class="ccard__name">Spritzguss</div>
+      <div class="ccard__row"><span class="ccard__key">Stückkosten</span><span class="ccard__val"><span class="dot dot-g"></span>Sehr niedrig</span></div>
+      <div class="ccard__row"><span class="ccard__key">Werkzeugkosten</span><span class="ccard__val"><span class="dot dot-r"></span>Hoch</span></div>
+      <div class="ccard__row"><span class="ccard__key">Stückzahl</span><span class="ccard__val"><span class="dot dot-g"></span>Große Serien</span></div>
+      <div class="ccard__row"><span class="ccard__key">Werkstoff</span><span class="ccard__val"><span class="dot dot-y"></span>Kunststoff</span></div>
+      <div class="ccard__row"><span class="ccard__key">Vorlaufzeit</span><span class="ccard__val"><span class="dot dot-r"></span>Länger</span></div>
+    </div>
+  </div>
+  <div class="blog-link-box">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+    <div><p>Oft ist die Kombination am besten: komplexe Grundform per 3D-Druck, präzise Funktionsflächen per CNC. Alle Verfahren im Überblick findet ihr auf der Verfahren-Seite.</p>
+    <a href="https://www.3ddrucklife.de/verfahren" class="btn btn--outline" style="margin-top:10px;font-size:13px;padding:7px 16px;" target="_parent">Alle Verfahren ansehen</a></div>
+  </div>
+</div></section>
+<section id="vorteile" class="sec"><div class="container">
+  <div class="sec-eyebrow">Stärken und Schwächen</div>
+  <h2 class="sec-title">Wo CNC glänzt, wo es an Grenzen kommt.</h2>
+  <p class="sec-sub">Ehrlich gegenübergestellt, damit ihr das passende Verfahren für euer Bauteil wählt.</p>
+  <div class="pm-grid">
+    <div class="pm-card pm-card--plus">
+      <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Stärken</h3>
+      <ul class="pm-list">
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Höchste Präzision und Maßhaltigkeit</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Voll dichte Bauteile aus dem Vollmaterial</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Sehr feine Oberflächen, bis Polierqualität</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Breite Werkstoffauswahl, Metall und Kunststoff</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Kein Werkzeug nötig, auch für Einzelteile</li>
+      </ul>
+    </div>
+    <div class="pm-card pm-card--minus">
+      <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#004fcd" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Grenzen</h3>
+      <ul class="pm-list">
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#004fcd" stroke-width="3"><line x1="5" y1="12" x2="19" y2="12"/></svg> Innenliegende Kanäle und Hinterschnitte schwer bis unmöglich</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#004fcd" stroke-width="3"><line x1="5" y1="12" x2="19" y2="12"/></svg> Das Werkzeug muss überall herankommen</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#004fcd" stroke-width="3"><line x1="5" y1="12" x2="19" y2="12"/></svg> Materialabtrag erzeugt Verschnitt</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#004fcd" stroke-width="3"><line x1="5" y1="12" x2="19" y2="12"/></svg> Sehr komplexe Geometrien werden teuer</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#004fcd" stroke-width="3"><line x1="5" y1="12" x2="19" y2="12"/></svg> Für Leichtbau-Gitterstrukturen ungeeignet</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+<section id="materialien" class="sec--alt"><div class="container">
+  <div class="sec-eyebrow">Werkstoffe</div>
+  <h2 class="sec-title">Metalle und technische Kunststoffe.</h2>
+  <p class="sec-sub">CNC verarbeitet nahezu jedes zerspanbare Vollmaterial. Metalle bringen Festigkeit und Wärmebeständigkeit, technische Kunststoffe punkten mit geringem Gewicht, Chemiebeständigkeit oder Gleiteigenschaften. Eine Auswahl:</p>
+  <p style="font-size:13px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px;">Metalle</p>
+  <div class="chips" style="margin-bottom:18px;">
+    <a href="https://www.3ddrucklife.de/aluminium" class="mchip" target="_parent">Aluminium</a>
+    <a href="https://www.3ddrucklife.de/edelstahl" class="mchip" target="_parent">Edelstahl</a>
+    <a href="https://www.3ddrucklife.de/titan" class="mchip" target="_parent">Titan</a>
+    <a href="https://www.3ddrucklife.de/3ddruckmaterial/messing" class="mchip" target="_parent">Messing</a>
+    <span class="mchip">Baustahl / Werkzeugstahl</span>
+    <span class="mchip">Kupfer</span>
+    <span class="mchip">Bronze</span>
+  </div>
+  <p style="font-size:13px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px;">Technische Kunststoffe</p>
+  <div class="chips">
+    <span class="mchip">POM (Delrin)</span>
+    <a href="https://www.3ddrucklife.de/pa12" class="mchip" target="_parent">PA / Nylon</a>
+    <a href="https://www.3ddrucklife.de/pc" class="mchip" target="_parent">PC</a>
+    <a href="https://www.3ddrucklife.de/3ddruckmaterial/pmma" class="mchip" target="_parent">PMMA (Acrylglas)</a>
+    <a href="https://www.3ddrucklife.de/peek" class="mchip" target="_parent">PEEK</a>
+    <span class="mchip">PTFE (Teflon)</span>
+    <span class="mchip">PE / PP</span>
+    <span class="mchip">GFK / CFK-Platten</span>
+  </div>
+  <div class="blog-link-box">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+    <div><p>Kein CAD-Modell? Wir konstruieren euer Bauteil und liefern die fertigungsgerechte Zeichnung für die CNC-Bearbeitung gleich mit.</p>
+    <a href="https://www.3ddrucklife.de/leistung/cad-datei-zeichenbuero" class="btn btn--outline" style="margin-top:10px;font-size:13px;padding:7px 16px;" target="_parent">CAD &amp; Konstruktion</a></div>
+  </div>
+</div></section>
+<section id="techdaten" class="sec"><div class="container">
+  <div class="sec-eyebrow">Technische Daten</div>
+  <h2 class="sec-title">Präzision &amp; Möglichkeiten auf einen Blick.</h2>
+  <p class="sec-sub">Richtwerte für die CNC-Bearbeitung. Die konkreten Werte hängen von Bauteil, Material und Maschine ab.</p>
+  <div class="tech-table-wrap"><table class="tech-table">
+    <thead><tr><th>Parameter</th><th>Richtwert</th><th>Hinweis</th></tr></thead>
+    <tbody>
+      <tr><td>Allgemeintoleranz</td><td><span class="tval">ISO 2768-1, Klasse f (fein)</span></td><td>Höchste Genauigkeit der Fertigungsverfahren</td></tr>
+      <tr><td>Enge Toleranzen</td><td><span class="tval">bis ± 0,01. 0,05 mm</span></td><td>Für Passungen und Funktionsflächen</td></tr>
+      <tr><td>Oberfläche</td><td>fein bis Polierqualität</td><td>Deutlich glatter als 3D-Druck</td></tr>
+      <tr><td>Werkstoffe</td><td>Metall &amp; techn. Kunststoff</td><td>Vollmaterial, voll dicht</td></tr>
+      <tr><td>Geometrie</td><td>werkzeugzugänglich</td><td>Keine geschlossenen Innenräume</td></tr>
+      <tr><td>Stückzahl</td><td>Einzelteil bis Serie</td><td>Wirtschaftlich auch bei größeren Mengen</td></tr>
+    </tbody>
+  </table></div>
+  <div class="blog-link-box">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+    <div><p>Braucht euer Bauteil höchste Präzision an bestimmten Flächen, aber komplexe Geometrie insgesamt? Wir kombinieren 3D-Druck und CNC. Wir beraten euch kostenlos zur besten Lösung.</p>
+    <a href="https://www.3ddrucklife.de/leistung/3d-druck-beratung" class="btn btn--outline" style="margin-top:10px;font-size:13px;padding:7px 16px;" target="_parent">Kostenlose Beratung</a></div>
+  </div>
+</div></section>
+<section id="oberflaeche" class="sec--alt"><div class="container">
+  <div class="sec-eyebrow">Oberflächen &amp; Finish</div>
+  <h2 class="sec-title">Von gefräst bis spiegelblank.</h2>
+  <p class="sec-sub">CNC-Teile kommen bereits mit sehr guter Oberfläche aus der Maschine. Je nach Anspruch veredeln wir sie weiter, funktional oder optisch. Viele dieser Schritte findet ihr auch in unserer <a href="https://www.3ddrucklife.de/nachbearbeitung" target="_parent" style="color:var(--orange-dark);font-weight:700;">Nachbearbeitungs-Übersicht</a>.</p>
+  <div class="use-grid">
+    <div class="ucard"><div class="ucard__title">Gefräst / gedreht</div><p>Direkt aus der Maschine, mit sichtbaren, feinen Bearbeitungsspuren. Für Funktionsteile ohne optische Anforderung völlig ausreichend.</p></div>
+    <div class="ucard"><div class="ucard__title">Entgratet &amp; gebrochen</div><p>Scharfe Kanten werden gebrochen, Grate entfernt, für sichere Handhabung und saubere Passungen.</p></div>
+    <div class="ucard"><div class="ucard__title">Perl-/Sandgestrahlt</div><p>Gleichmäßig mattes, homogenes Erscheinungsbild, das Bearbeitungsspuren kaschiert.</p></div>
+    <div class="ucard"><div class="ucard__title">Geschliffen &amp; poliert</div><p>Bis zur Spiegeloberfläche, für Dicht-, Gleit- und Sichtflächen mit höchstem Anspruch.</p></div>
+    <div class="ucard"><div class="ucard__title">Eloxiert (Aluminium)</div><p>Harte, korrosionsfeste und farbige Schutzschicht, dekorativ und funktional zugleich.</p></div>
+    <div class="ucard"><div class="ucard__title">Lackiert / beschichtet</div><p>Pulverbeschichtung, Lack oder Spezialbeschichtungen für Schutz, Farbe und Optik.</p></div>
+  </div>
+</div></section>
+<section id="anwendungen" class="sec"><div class="container">
+  <div class="sec-eyebrow">Anwendungsbereiche</div>
+  <h2 class="sec-title">Wofür CNC besonders gut geeignet ist.</h2>
+  <p class="sec-sub">Überall dort, wo Präzision, Vollmaterial und Oberfläche zählen.</p>
+  <div class="use-grid">
+    <div class="ucard"><div class="ucard__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div><div class="ucard__title">Präzisions- &amp; Funktionsteile</div><p>Passungen, Wellen, Aufnahmen und Lagerstellen mit engen Toleranzen.</p></div>
+    <div class="ucard"><div class="ucard__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div><div class="ucard__title">Metall-Bauteile</div><p>Voll belastbare Teile aus Aluminium, Stahl oder Titan aus dem Vollen.</p></div>
+    <div class="ucard"><div class="ucard__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div class="ucard__title">Prototypen in Serienqualität</div><p>Funktionsprototypen im echten Serienmaterial vor dem Werkzeugbau.</p></div>
+    <div class="ucard"><div class="ucard__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div><div class="ucard__title">Werkzeug- &amp; Formenbau</div><p>Präzise Formen und Vorrichtungen, auch als Basis für den Spritzguss.</p></div>
+  </div>
+</div></section>
+<section id="grenzen" class="sec--alt"><div class="container">
+  <div class="sec-eyebrow">Verfahrenswahl</div>
+  <h2 class="sec-title">Wann ist CNC nicht die beste Wahl?</h2>
+  <div style="max-width:820px;"><div class="callout">
+    <div class="callout__title">Grenzen kennen, bevor man bestellt</div>
+    <p>Bei sehr komplexen Geometrien mit Innenkanälen, Hinterschnitten oder Leichtbau-Gittern ist der 3D-Druck überlegen, weil dort keine Werkzeugzugänglichkeit nötig ist. Für sehr große Kunststoff-Serien ist der Spritzguss trotz Werkzeugkosten am günstigsten. CNC ist die Wahl, wenn Präzision, Vollmaterial und Oberfläche im Vordergrund stehen, oft in Kombination mit dem 3D-Druck.</p>
+    <div class="callout__links">
+      <a href="https://www.3ddrucklife.de/spritzguss" class="callout__link" target="_parent">Spritzguss ansehen</a>
+      <a href="https://www.3ddrucklife.de/slm" class="callout__link" target="_parent">Metall-3D-Druck (SLM)</a>
+      <a href="https://www.3ddrucklife.de/cff" class="callout__link" target="_parent">CFF / Endlosfaser</a>
+      <a href="https://www.3ddrucklife.de/verfahren" class="callout__link" target="_parent">Alle Verfahren</a>
+    </div>
+  </div></div>
+</div></section>
+<section id="querverweise" style="max-width:1100px;margin:40px auto;padding:24px 28px;border:1px solid #eee;border-radius:14px;background:#fff8f2;font-family:Lato,sans-serif;font-size:15px;line-height:1.8;color:#1a1a1a"><div style="font-weight:900;font-size:18px;margin-bottom:8px">Passende Nachbearbeitung</div><div><a href="https://www.3ddrucklife.de/entgraten" target="_parent" style="color:#ff7800;font-weight:700;text-decoration:none">Entgraten</a> · <a href="https://www.3ddrucklife.de/sandstrahlen" target="_parent" style="color:#ff7800;font-weight:700;text-decoration:none">Sandstrahlen</a> · <a href="https://www.3ddrucklife.de/glasperlstrahlen" target="_parent" style="color:#ff7800;font-weight:700;text-decoration:none">Glasperlstrahlen</a> · <a href="https://www.3ddrucklife.de/vernickeln" target="_parent" style="color:#ff7800;font-weight:700;text-decoration:none">Vernickeln</a> · <a href="https://www.3ddrucklife.de/verchromen" target="_parent" style="color:#ff7800;font-weight:700;text-decoration:none">Verchromen</a> · <a href="https://www.3ddrucklife.de/nachbearbeitung" target="_parent" style="color:#ff7800;font-weight:700;text-decoration:none">alle 28 Methoden</a> · <a href="https://www.3ddrucklife.de/3ddruckmaterial" target="_parent" style="color:#ff7800;font-weight:700;text-decoration:none">alle Materialien</a></div></section>
+<section id="faq" class="sec"><div class="container">
+  <div class="sec-eyebrow">Häufige Fragen</div>
+  <h2 class="sec-title">Was Kunden uns oft fragen.</h2>
+  <div class="faq-list">
+    <div class="faq-item"><button class="faq-q" aria-expanded="false">Ist CNC genauer als 3D-Druck?<svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button><div class="faq-a">In der Regel ja. CNC erreicht engere Toleranzen (bis in den Hundertstel-Millimeter) und feinere Oberflächen als die meisten Druckverfahren. Dafür ist der <a href="https://www.3ddrucklife.de/verfahren" target="_parent">3D-Druck</a> bei komplexen Geometrien und ohne Werkzeug im Vorteil.</div></div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false">Kann man 3D-Druck und CNC kombinieren?<svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button><div class="faq-a">Ja, das ist oft die beste Lösung. Wir drucken die komplexe Grundform und arbeiten Funktionsflächen, Passungen oder Gewinde anschließend per CNC präzise nach. Besonders bei <a href="https://www.3ddrucklife.de/slm" target="_parent">Metallteilen (SLM)</a> ist das üblich.</div></div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false">Welche Materialien lassen sich CNC-bearbeiten?<svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button><div class="faq-a">Nahezu jedes zerspanbare Vollmaterial: Aluminium, Stahl, Edelstahl, Titan, Messing sowie technische Kunststoffe wie POM, PA, PC, PMMA oder PEEK. Sagt uns euer Wunschmaterial, dann prüfen wir die Machbarkeit.</div></div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false">Lohnt sich CNC auch für Einzelteile?<svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button><div class="faq-a">Ja. Anders als beim Spritzguss ist kein teures Werkzeug nötig, daher lohnt sich CNC auch für Einzelteile und Kleinserien, gerade wenn Präzision oder Vollmaterial gefragt sind.</div></div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false">Bietet ihr CNC selbst an?<svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button><div class="faq-a">Wir setzen CNC über unser erprobtes Partnernetzwerk um und übernehmen für euch die komplette Abwicklung inklusive CAD-Konstruktion. So bekommt ihr 3D-Druck und CNC aus einer Hand.</div></div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false">Helft ihr auch bei der Konstruktion?<svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button><div class="faq-a">Ja. Wir übernehmen die CAD-Konstruktion und legen das Bauteil fertigungsgerecht aus, siehe <a href="https://www.3ddrucklife.de/leistung/cad-datei-zeichenbuero" target="_parent">CAD-Zeichenbüro</a>.</div></div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false">Was ist der Unterschied zwischen Fräsen und Drehen?<svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button><div class="faq-a">Beim Fräsen rotiert das Werkzeug und fährt über das feststehende Werkstück, ideal für eckige, prismatische Teile. Beim Drehen rotiert das Werkstück, während das Werkzeug schneidet, ideal für runde, rotationssymmetrische Teile wie Wellen oder Buchsen. Oft werden beide Verfahren an einem Bauteil kombiniert.</div></div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false">Welche Toleranzen sind mit CNC möglich?<svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button><div class="faq-a">Standardmäßig fertigen wir nach ISO 2768-1 in Klasse f (fein). Für Passungen und Funktionsflächen sind enge Toleranzen bis etwa ±0,01 mm möglich. Je enger die Toleranz, desto höher der Aufwand, sagt uns einfach, welche Maße kritisch sind.</div></div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false">Welche Geometrien lassen sich nicht fräsen?<svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button><div class="faq-a">Das Werkzeug muss überall herankommen. Innenliegende Kanäle, geschlossene Hohlräume und tiefe Hinterschnitte sind schwer bis unmöglich. Genau hier spielt der <a href="https://www.3ddrucklife.de/verfahren" target="_parent">3D-Druck</a> seine Stärke aus, weshalb sich beide Verfahren oft ergänzen.</div></div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false">Wie muss ich mein Bauteil für CNC vorbereiten?<svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button><div class="faq-a">Am besten liefert ihr ein 3D-CAD-Modell (STEP) sowie eine Zeichnung mit den kritischen Maßen, Toleranzen und Gewinden. Habt ihr keine Datei, konstruieren wir das Bauteil fertigungsgerecht für euch, inklusive Materialempfehlung.</div></div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false">Welche Oberflächen sind nach dem Fräsen möglich?<svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button><div class="faq-a">Von der gefrästen Rohoberfläche über Perl-/Sandstrahlen und Schleifen bis Polieren, dazu Eloxieren, Pulverbeschichten oder Lackieren. Details findet ihr in unserer <a href="https://www.3ddrucklife.de/nachbearbeitung" target="_parent">Nachbearbeitungs-Übersicht</a>.</div></div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false">Ab welcher Stückzahl lohnt sich Spritzguss statt CNC?<svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button><div class="faq-a">Als grobe Faustregel: Bei Kunststoffteilen ab einigen hundert bis tausend Stück wird der <a href="https://www.3ddrucklife.de/spritzguss" target="_parent">Spritzguss</a> trotz Werkzeugkosten günstiger. Für Einzelteile, Prototypen und Kleinserien ist CNC meist die wirtschaftlichere Wahl. Wir rechnen das gerne mit euch durch.</div></div>
+  </div>
+</div></section>
+<section class="sec--alt"><div class="container">
+  <div class="sec-eyebrow">Alle Verfahren</div>
+  <h2 class="sec-title" style="margin-bottom:6px;">Passt ein anderes Verfahren besser?</h2>
+  <p class="sec-sub">Wir fertigen mit allen wichtigen Verfahren, additiv wie konventionell, aus einer Hand.</p>
+  <div class="chips">
+    <a href="https://www.3ddrucklife.de/verfahren" class="mchip" style="background:var(--blue-soft);border-color:#c0cffe;color:var(--blue-dark);" target="_parent">Alle Verfahren im Überblick</a>
+    <a href="https://www.3ddrucklife.de/spritzguss" class="mchip" target="_parent">Spritzguss</a>
+    <a href="https://www.3ddrucklife.de/slm" class="mchip" target="_parent">Metall (SLM)</a>
+    <a href="https://www.3ddrucklife.de/cff" class="mchip" target="_parent">CFF / Endlosfaser</a>
+    <a href="https://www.3ddrucklife.de/fdm" class="mchip" target="_parent">FDM</a>
+    <a href="https://www.3ddrucklife.de/sls" class="mchip" target="_parent">SLS</a>
+    <a href="https://www.3ddrucklife.de/nachbearbeitung" class="mchip" style="background:var(--blue-soft);border-color:#c0cffe;color:var(--blue-dark);" target="_parent">Alle Nachbearbeitungen</a>
+  </div>
+</div></section>
+<div class="cta-wrap"><div class="container"><div class="cta-split">
+  <div class="cta-left">
+    <div class="cta-left__eyebrow">3D DRUCK LIFE</div>
+    <div class="cta-left__title">Präzise CNC-Teile anfragen</div>
+    <p class="cta-left__text">Ladet euer Bauteil hoch oder sprecht uns an. Wir übernehmen CAD, Fertigung und die passende Kombination aus 3D-Druck und CNC.</p>
+    <div class="btn-row" style="justify-content:flex-start;">
+      <a href="https://www.3ddrucklife.de/preisrechner" class="btn btn--white" target="_parent">Preisrechner öffnen</a>
+      <a href="mailto:info@3ddrucklife.de?subject=Beratungsanfrage CNC" class="btn btn--white-outline">Beratung anfragen</a>
+    </div>
+  </div>
+  <div class="cta-right">
+    <div class="cta-right__label">Direktkontakt</div>
+    <div class="contact-row"><div class="contact-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.64a16 16 0 0 0 5.55 5.55l.83-.83a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><span><a href="tel:+4917664056860">+49 176 64056860</a></span></div>
+    <div class="contact-row"><div class="contact-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><span><a href="mailto:Info@3ddrucklife.de">Info@3ddrucklife.de</a></span></div>
+    <div class="contact-row"><div class="contact-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div><span><a href="https://wa.me/4917664056860" target="_parent">WhatsApp schreiben</a></span></div>
+    <div style="margin-top:8px;padding-top:16px;border-top:1px solid var(--line);"><p style="font-size:13px;color:var(--ink-soft);">Mo–Fr erreichbar · Zweibrücken, Deutschland</p></div>
+  </div>
+</div></div></div>
+<script>
+document.querySelectorAll('.faq-q').forEach(b=>b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')==='true';document.querySelectorAll('.faq-q').forEach(x=>{x.setAttribute('aria-expanded','false');x.nextElementSibling.style.display='none';});if(!o){b.setAttribute('aria-expanded','true');b.nextElementSibling.style.display='block';}}));
+const secs=document.querySelectorAll('section[id]');const links=document.querySelectorAll('.toc-link');
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('active',l.dataset.s===e.target.id));});},{rootMargin:'-50px 0px -60% 0px'});
+secs.forEach(s=>obs.observe(s));
+links.forEach(l=>l.addEventListener('click',e=>{e.preventDefault();document.getElementById(l.dataset.s)?.scrollIntoView({behavior:'smooth'});}));
+</script>
+</body>
+</html>

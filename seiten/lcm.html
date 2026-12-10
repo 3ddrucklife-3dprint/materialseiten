@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LCM Keramik-3D-Druck. Verfahren & Fertigung | 3D DRUCK LIFE</title>
+<meta name="description" content="Lithografie-basierter Keramik-3D-Druck (LCM): hochdichte technische Keramik wie Aluminiumoxid und Zirkonoxid. Funktionsprinzip, Materialien, Eigenschaften, Anwendungen und Grenzen aus einer Hand.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --orange: #ff7800;
+  --orange-dark: #eb6d00;
+  --orange-soft: #fff1e3;
+  --blue: #6c90fc;
+  --blue-dark: #004fcd;
+  --blue-soft: #e8eeff;
+  --ink: #111;
+  --ink-soft: #4a4a4a;
+  --line: #e5e5e5;
+  --paper-2: #f7f7f5;
+  --white: #fff;
+  --radius: 8px;
+  --shadow: 0 2px 12px rgba(0,0,0,.07);
+  --max-w: 1080px;
+  --toc-h: 50px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Lato', sans-serif; color: var(--ink); background: var(--white); font-size: 16px; line-height: 1.6; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+.container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+section[id] { scroll-margin-top: calc(var(--toc-h) + 12px); }
+.breadcrumb { background: var(--orange); padding: 10px 0; }
+.breadcrumb__inner { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: rgba(255,255,255,.85); flex-wrap: wrap; }
+.breadcrumb__inner a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
+.breadcrumb__inner a:hover { opacity: .8; }
+.breadcrumb__sep { opacity: .6; }
+.breadcrumb__current { color: #fff; font-weight: 900; }
+.hero { background: linear-gradient(180deg,#fff 0%, #fffaf4 100%); border-bottom: 1px solid var(--line); }
+.hero__inner { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; max-width: var(--max-w); margin: 0 auto; padding: 56px 24px; }
+.hero__eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--orange-dark); margin-bottom: 12px; }
+.hero__title { font-size: clamp(40px, 5.2vw, 58px); font-weight: 900; line-height: 1.03; margin-bottom: 16px; }
+.hero__title .accent { color: var(--orange); }
+.hero__sub { font-size: 17px; color: var(--ink-soft); line-height: 1.6; max-width: 480px; margin-bottom: 22px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 100px; font-family: 'Lato', sans-serif; font-weight: 700; font-size: 15px; cursor: pointer; transition: background .15s, border-color .15s, color .15s, opacity .15s; text-decoration: none; border: none; }
+.btn--orange { background: var(--orange); color: #fff; border: none; }
+.btn--orange:hover { background: var(--orange-dark); }
+.btn--outline { border: 2px solid #b0b0b0; color: var(--ink); background: transparent; }
+.btn--outline:hover { border-color: var(--orange); color: var(--orange-dark); }
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
+.trust-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.kstat { display: flex; flex-direction: column; gap: 2px; padding: 10px 16px; background: var(--orange-soft); border-radius: var(--radius); flex: 1; min-width: 100px; max-width: 170px; }
+.kstat__val { font-size: 17px; font-weight: 900; color: var(--orange-dark); line-height: 1.1; }
+.kstat__lbl { font-size: 11px; font-weight: 700; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .06em; }
+.hero__image { border-radius: var(--radius); overflow: hidden; }
+.hero__image img { width: 100%; height: auto; display: block; border-radius: var(--radius); }
+.toc-bar { position: sticky; top: 0; z-index: 100; background: var(--white); border-bottom: 1px solid var(--line); box-shadow: 0 1px 6px rgba(0,0,0,.05); height: var(--toc-h); }
+.toc-bar__inner { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 2px; overflow-x: auto; scrollbar-width: none; height: 100%; }
+.toc-bar__inner::-webkit-scrollbar { display: none; }
+.toc-link { white-space: nowrap; padding: 6px 13px; border-radius: 100px; font-size: 13px; font-weight: 700; color: var(--ink-soft); cursor: pointer; transition: background .12s, color .12s; flex-shrink: 0; text-decoration: none; }
+.toc-link:hover { background: var(--paper-2); color: var(--ink); }
+.toc-link.active { background: var(--orange-soft); color: var(--orange-dark); }
+.sec { padding: 64px 0; }
+.sec--alt { padding: 64px 0; background: var(--paper-2); }
+.sec-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--orange-dark); margin-bottom: 10px; }
+.sec-title { font-size: clamp(22px, 3vw, 32px); font-weight: 900; line-height: 1.1; margin-bottom: 8px; }
+.sec-sub { color: var(--ink-soft); font-size: 16px; margin-bottom: 36px; max-width: 640px; }
+.intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.intro-text p { color: var(--ink-soft); margin-bottom: 16px; }
+.intro-text p:last-child { margin-bottom: 0; }
+.fact-stack { display: flex; flex-direction: column; gap: 10px; }
+.fact { display: flex; align-items: flex-start; gap: 12px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+.fact__icon { width: 34px; height: 34px; background: var(--orange-soft); border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+.fact__body strong { display: block; font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+.fact__body span { font-size: 13px; color: var(--ink-soft); }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.step { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 20px; position: relative; overflow: hidden; }
+.step::after { content: ''; position: absolute; left: 0; top: 0; width: 4px; height: 100%; background: var(--orange); }
+.step__num { width: 34px; height: 34px; border-radius: 50%; background: var(--orange); color: #fff; font-weight: 900; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; font-size: 16px; }
+.step h3 { font-size: 16px; font-weight: 900; margin-bottom: 6px; }
+.step p { font-size: 13px; color: var(--ink-soft); line-height: 1.5; }
+.compare-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.ccard { border: 2px solid var(--line); border-radius: var(--radius); padding: 22px 18px; background: var(--white); }
+.ccard--center { border-color: var(--orange); background: var(--orange-soft); }
+.ccard__label { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 4px; }
+.ccard--center .ccard__label { color: var(--orange-dark); }
+.ccard__name { font-size: 22px; font-weight: 900; margin-bottom: 18px; }
+.ccard__row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.ccard__row:last-child { border-bottom: none; padding-bottom: 0; }
+.ccard__key { color: var(--ink-soft); }
+.ccard__val { font-weight: 700; display: flex; align-items: center; gap: 5px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+.dot-g { background: #22c55e; }
+.dot-y { background: #f59e0b; }
+.dot-r { background: #ef4444; }
+.pm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.pm-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; background: var(--white); }
+.pm-card--plus { border-top: 4px solid #22c55e; }
+.pm-card--minus { border-top: 4px solid var(--blue); }
+.pm-card h3 { font-size: 17px; font-weight: 900; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+.pm-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.pm-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--ink-soft); }
+.pm-list li svg { flex-shrink: 0; margin-top: 2px; }
+.chips { display: flex; flex-wrap: wrap; gap: 9px; }
+.mchip { display: inline-flex; align-items: center; padding: 7px 16px; border-radius: 100px; font-size: 14px; font-weight: 700; background: var(--orange-soft); border: 1px solid #ffd0a8; color: var(--orange-dark); transition: background .12s; }
+.mchip:hover { background: #ffe6cc; }
+.tech-table-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--line); }
+.tech-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tech-table thead { background: var(--ink); color: #fff; }
+.tech-table th { padding: 12px 16px; text-align: left; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; white-space: nowrap; }
+.tech-table td { padding: 11px 16px; border-bottom: 1px solid var(--line); color: var(--ink-soft); }
+.tech-table td:first-child { font-weight: 700; color: var(--ink); }
+.tech-table tr:last-child td { border-bottom: none; }
+.tech-table tr:hover td { background: var(--paper-2); }
+.tval { display: inline-block; background: var(--orange-soft); color: var(--orange-dark); border-radius: 4px; padding: 2px 8px; font-size: 12px; font-weight: 700; }
+.blog-link-box { background: var(--blue-soft); border: 1px solid #c0cffe; border-radius: var(--radius); padding: 16px 20px; margin-top: 20px; display: flex; align-items: flex-start; gap: 14px; }
+.blog-link-box svg { flex-shrink: 0; color: var(--blue-dark); margin-top: 2px; }
+.blog-link-box p { font-size: 14px; color: var(--ink-soft); }
+.use-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.ucard { border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; background: var(--white); display: flex; flex-direction: column; gap: 10px; transition: box-shadow .15s, transform .15s; }
+.ucard:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+.ucard__icon { width: 46px; height: 46px; background: var(--orange-soft); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--orange-dark); }
+.ucard__title { font-size: 16px; font-weight: 900; }
+.ucard p { font-size: 14px; color: var(--ink-soft); line-height: 1.5; }
+.post-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.post-item { border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; background: var(--white); display: flex; flex-direction: column; gap: 8px; }
+.post-item__icon { width: 40px; height: 40px; background: var(--orange-soft); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 19px; }
+.post-item strong { font-size: 14px; font-weight: 900; }
+.post-item p { font-size: 13px; color: var(--ink-soft); line-height: 1.5; }
+.callout { background: var(--blue-soft); border-left: 4px solid var(--blue-dark); border-radius: 0 var(--radius) var(--radius) 0; padding: 24px 28px; }
+.callout__title { font-size: 17px; font-weight: 900; color: var(--blue-dark); margin-bottom: 10px; }
+.callout p { color: var(--ink-soft); font-size: 15px; line-height: 1.65; margin-bottom: 14px; }
+.callout__links { display: flex; flex-wrap: wrap; gap: 8px; }
+.callout__link { display: inline-block; padding: 7px 15px; background: var(--white); border: 1.5px solid var(--blue); border-radius: 100px; font-size: 13px; font-weight: 700; color: var(--blue-dark); transition: background .12s; }
+.callout__link:hover { background: var(--blue-soft); }
+.faq-group-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); padding: 20px 0 6px; border-top: 1px solid var(--line); margin-top: 12px; }
+.faq-group-label:first-child { border-top: none; padding-top: 0; margin-top: 0; }
+.faq-list { display: flex; flex-direction: column; gap: 8px; max-width: 860px; }
+.faq-item { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--white); }
+.faq-q { width: 100%; background: none; border: none; text-align: left; padding: 17px 20px; font-family: 'Lato', sans-serif; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--ink); transition: background .12s; }
+.faq-q:hover { background: var(--paper-2); }
+.faq-q[aria-expanded="true"] { background: var(--orange-soft); color: var(--orange-dark); }
+.faq-icon { flex-shrink: 0; transition: transform .2s; }
+.faq-q[aria-expanded="true"] .faq-icon { transform: rotate(45deg); }
+.faq-a { display: none; padding: 0 20px 16px; font-size: 14px; color: var(--ink-soft); line-height: 1.65; }
+.faq-a a { color: var(--orange-dark); text-decoration: underline; font-weight: 700; }
+.cta-wrap { padding: 64px 0; background: var(--paper-2); }
+.cta-split { display: grid; grid-template-columns: 1fr 1fr; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+.cta-left { background: var(--orange); padding: 48px 40px; display: flex; flex-direction: column; gap: 14px; justify-content: center; }
+.cta-left__eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.7); }
+.cta-left__title { font-size: clamp(20px, 2.5vw, 28px); font-weight: 900; color: #fff; line-height: 1.2; }
+.cta-left__text { font-size: 15px; color: rgba(255,255,255,.9); line-height: 1.55; }
+.btn--white { background: #fff; color: var(--orange-dark); }
+.btn--white:hover { background: #f5f5f5; }
+.btn--white-outline { border: 2px solid rgba(255,255,255,.65); color: #fff; background: transparent; }
+.btn--white-outline:hover { border-color: #fff; background: rgba(255,255,255,.1); }
+.cta-right { background: var(--white); padding: 48px 40px; display: flex; flex-direction: column; gap: 18px; justify-content: center; border-left: 1px solid var(--line); }
+.cta-right__label { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+.contact-row { display: flex; align-items: center; gap: 12px; font-size: 15px; color: var(--ink-soft); }
+.contact-row a { color: var(--orange-dark); font-weight: 700; }
+.contact-icon { width: 34px; height: 34px; background: var(--orange-soft); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--orange-dark); flex-shrink: 0; }
+@media (max-width: 820px) {
+  .hero__inner { grid-template-columns: 1fr; padding: 40px 24px; }
+  .hero__image { order: -1; }
+  .intro-grid, .compare-grid, .pm-grid { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: repeat(2, 1fr); }
+  .cta-split { grid-template-columns: 1fr; }
+  .cta-right { border-left: none; border-top: 1px solid var(--line); }
+  .sec, .sec--alt { padding: 40px 0; }
+}
+</style>
+</head>
+<body>
+<nav class="breadcrumb">
+  <div class="breadcrumb__inner">
+    <a href="https://www.3ddrucklife.de" target="_parent">Start</a>
+    <span class="breadcrumb__sep">/</span>
+    <a href="https://www.3ddrucklife.de/verfahren" target="_parent">Verfahren</a>
+    <span class="breadcrumb__sep">/</span>
+    <span class="breadcrumb__current">LCM / Keramik</span>
+  </div>
+</nav>
+<header class="hero">
+  <div class="hero__inner">
+    <div>
+      <div class="hero__eyebrow">Verfahren · Keramik · LCM</div>
+      <h1 class="hero__title">LCM: technische Keramik <span class="accent">im 3D-Druck</span>.</h1>
+      <p class="hero__sub">Lithografie-basierter Keramik-3D-Druck härtet einen keramischen Schlicker Schicht für Schicht mit Licht aus. Nach dem Sintern entstehen hochdichte, voll belastbare Bauteile aus Aluminiumoxid, Zirkonoxid und weiteren Hochleistungskeramiken, in Geometrien, die klassisch kaum machbar sind.</p>
+      <div class="trust-row">
+        <div class="kstat"><span class="kstat__val">20+</span><span class="kstat__lbl">Keramiken</span></div>
+        <div class="kstat"><span class="kstat__val">ab 100 µm</span><span class="kstat__lbl">Detailgröße</span></div>
+        <div class="kstat"><span class="kstat__val">bis 99,6 %</span><span class="kstat__lbl">Dichte</span></div>
+        <div class="kstat"><span class="kstat__val">Ra 0,4 µm</span><span class="kstat__lbl">Oberfläche</span></div>
+      </div>
+      <div class="btn-row">
+        <a href="mailto:info@3ddrucklife.de?subject=Projektanfrage LCM Keramik-3D-Druck" class="btn btn--orange" target="_parent">Projekt anfragen</a>
+        <a href="mailto:info@3ddrucklife.de?subject=Beratungsanfrage LCM Keramik-3D-Druck" class="btn btn--outline">Beratung anfragen</a>
+      </div>
+    </div>
+    <div class="hero__image">
+      <!-- PLATZHALTER: hier später 900×900 px Base64-Foto eines LCM-Keramikbauteils einsetzen -->
+      <img src="data:image/jpeg;base64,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"
+           alt="LCM Keramik-3D-Druck Bauteil aus Aluminiumoxid – 3D DRUCK LIFE" loading="eager" width="900" height="900">
+    </div>
+  </div>
+</header>
+<nav class="toc-bar" id="toc-bar">
+  <div class="toc-bar__inner">
+    <a href="#verfahren" class="toc-link" data-s="verfahren">Verfahren</a>
+    <a href="#prinzip" class="toc-link" data-s="prinzip">Funktionsprinzip</a>
+    <a href="#vergleich" class="toc-link" data-s="vergleich">Vergleich</a>
+    <a href="#vorteile" class="toc-link" data-s="vorteile">Vorteile & Grenzen</a>
+    <a href="#materialien" class="toc-link" data-s="materialien">Keramiken</a>
+    <a href="#techdaten" class="toc-link" data-s="techdaten">Techn. Daten</a>
+    <a href="#anwendungen" class="toc-link" data-s="anwendungen">Anwendungen</a>
+    <a href="#grenzen" class="toc-link" data-s="grenzen">Wann nicht LCM?</a>
+    <a href="#faq" class="toc-link" data-s="faq">FAQ</a>
+  </div>
+</nav>
+<section id="verfahren" class="sec">
+  <div class="container">
+    <div class="sec-eyebrow">Grundlagen</div>
+    <h2 class="sec-title">Was ist LCM?</h2>
+    <p class="sec-sub">Lithography-based Ceramic Manufacturing, der präziseste Weg zu technischer Keramik im 3D-Druck.</p>
+    <div class="intro-grid">
+      <div class="intro-text">
+        <p>LCM steht für Lithography-based Ceramic Manufacturing, ein lithografie-basiertes Keramik-Druckverfahren (ursprünglich an der TU Wien entwickelt, industriell durch Lithoz). Statt eines flüssigen Kunststoffharzes wird eine keramische Suspension, ein sogenannter Schlicker, verwendet: feinstes Keramikpulver in einem lichtaushärtenden Bindemittel.</p>
+        <p>Ein hochauflösendes Lichtsystem härtet den Schlicker Schicht für Schicht aus, ähnlich wie beim DLP-Harzdruck. So entsteht zunächst ein Grünteil. In zwei Wärmeschritten, dem Entbindern und dem Sintern, wird das Bindemittel ausgetrieben und die Keramik zu einem dichten, festen Bauteil verschmolzen.</p>
+        <p>Das Ergebnis sind Bauteile mit isotropem Gefüge und mechanischen Eigenschaften auf dem Niveau klassisch geformter Keramik, dazu feine Details und komplexe Geometrien, die durch Pressen oder Fräsen nicht machbar wären. Wir setzen LCM gezielt für technische Keramikbauteile ein und beraten euch zur Machbarkeit.</p>
+      </div>
+      <div class="fact-stack">
+        <div class="fact"><div class="fact__icon">💎</div><div class="fact__body"><strong>Hochdichte Keramik</strong><span>Bis über 99 % der theoretischen Dichte</span></div></div>
+        <div class="fact"><div class="fact__icon">🔥</div><div class="fact__body"><strong>Hitze- & korrosionsfest</strong><span>Für extreme thermische und chemische Umgebungen</span></div></div>
+        <div class="fact"><div class="fact__icon">🛡️</div><div class="fact__body"><strong>Hart & verschleißfest</strong><span>Sehr hohe Härte und Abriebfestigkeit</span></div></div>
+        <div class="fact"><div class="fact__icon">🧭</div><div class="fact__body"><strong>Isotropes Gefüge</strong><span>Eigenschaften wie konventionelle Keramik</span></div></div>
+        <div class="fact"><div class="fact__icon">🩺</div><div class="fact__body"><strong>Biokompatibel möglich</strong><span>Zirkonoxid und ATZ für Medizin und Dental</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="prinzip" class="sec--alt">
+  <div class="container">
+    <div class="sec-eyebrow">So funktioniert es</div>
+    <h2 class="sec-title">Vom Schlicker zum Keramikbauteil in vier Schritten.</h2>
+    <p class="sec-sub">LCM umfasst nicht nur den Druck, sondern auch die entscheidenden Wärmeschritte.</p>
+    <div class="steps">
+      <div class="step"><div class="step__num">1</div><h3>Belichten</h3><p>Ein Lichtsystem härtet den keramischen Schlicker Schicht für Schicht aus.</p></div>
+      <div class="step"><div class="step__num">2</div><h3>Grünteil</h3><p>Es entsteht ein Rohteil aus Keramikpulver und ausgehärtetem Bindemittel.</p></div>
+      <div class="step"><div class="step__num">3</div><h3>Entbindern</h3><p>Das Bindemittel wird thermisch schonend ausgetrieben.</p></div>
+      <div class="step"><div class="step__num">4</div><h3>Sintern</h3><p>Die Keramik verdichtet sich zum festen, hochdichten Bauteil. Es schrumpft dabei.</p></div>
+    </div>
+  </div>
+</section>
+<section id="vergleich" class="sec">
+  <div class="container">
+    <div class="sec-eyebrow">Werkstoffwahl</div>
+    <h2 class="sec-title">Keramik, Kunststoff oder Metall?</h2>
+    <p class="sec-sub">LCM ist die Wahl, wenn Härte, Hitze- und Chemikalienbeständigkeit einer echten technischen Keramik gefragt sind. Für Kunststoff- oder Metallteile gibt es passendere Verfahren.</p>
+    <div class="compare-grid">
+      <div class="ccard ccard--center">
+        <div class="ccard__label">Diese Seite · Keramik</div>
+        <div class="ccard__name">LCM</div>
+        <div class="ccard__row"><span class="ccard__key">Werkstoff</span><span class="ccard__val"><span class="dot dot-g"></span>Technische Keramik</span></div>
+        <div class="ccard__row"><span class="ccard__key">Härte</span><span class="ccard__val"><span class="dot dot-g"></span>Sehr hoch</span></div>
+        <div class="ccard__row"><span class="ccard__key">Temperatur</span><span class="ccard__val"><span class="dot dot-g"></span>Extrem hoch</span></div>
+        <div class="ccard__row"><span class="ccard__key">Chemiebeständig</span><span class="ccard__val"><span class="dot dot-g"></span>Sehr hoch</span></div>
+        <div class="ccard__row"><span class="ccard__key">Zähigkeit</span><span class="ccard__val"><span class="dot dot-y"></span>Sprödes Material</span></div>
+      </div>
+      <div class="ccard">
+        <div class="ccard__label">Metall</div>
+        <div class="ccard__name"><a href="https://www.3ddrucklife.de/slm" target="_parent" style="color:inherit;text-decoration:none;">SLM <span style="color:var(--orange-dark);font-weight:900;">↗</span></a></div>
+        <div class="ccard__row"><span class="ccard__key">Werkstoff</span><span class="ccard__val"><span class="dot dot-g"></span>Echtes Metall</span></div>
+        <div class="ccard__row"><span class="ccard__key">Zähigkeit</span><span class="ccard__val"><span class="dot dot-g"></span>Hoch</span></div>
+        <div class="ccard__row"><span class="ccard__key">Temperatur</span><span class="ccard__val"><span class="dot dot-g"></span>Sehr hoch</span></div>
+        <div class="ccard__row"><span class="ccard__key">Härte</span><span class="ccard__val"><span class="dot dot-y"></span>Material­abhängig</span></div>
+        <div class="ccard__row"><span class="ccard__key">Einsatz</span><span class="ccard__val"><span class="dot dot-g"></span>Funktionsteile</span></div>
+      </div>
+      <div class="ccard">
+        <div class="ccard__label">Harzbasiert</div>
+        <div class="ccard__name"><a href="https://www.3ddrucklife.de/sla" target="_parent" style="color:inherit;text-decoration:none;">SLA <span style="color:var(--orange-dark);font-weight:900;">↗</span></a></div>
+        <div class="ccard__row"><span class="ccard__key">Werkstoff</span><span class="ccard__val"><span class="dot dot-y"></span>Kunststoff</span></div>
+        <div class="ccard__row"><span class="ccard__key">Detailtreue</span><span class="ccard__val"><span class="dot dot-g"></span>Sehr hoch</span></div>
+        <div class="ccard__row"><span class="ccard__key">Temperatur</span><span class="ccard__val"><span class="dot dot-r"></span>Begrenzt</span></div>
+        <div class="ccard__row"><span class="ccard__key">Härte</span><span class="ccard__val"><span class="dot dot-r"></span>Gering</span></div>
+        <div class="ccard__row"><span class="ccard__key">Kosten</span><span class="ccard__val"><span class="dot dot-g"></span>Moderat</span></div>
+      </div>
+    </div>
+    <div class="blog-link-box">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      <div>
+        <p>Braucht ihr Metall statt Keramik oder ein belastbares Kunststoffteil? Dann lohnt der Blick auf SLM oder SLA. Alle Verfahren im Überblick findet ihr auf der Verfahren-Seite.</p>
+        <a href="https://www.3ddrucklife.de/verfahren" class="btn btn--outline" style="margin-top:10px;font-size:13px;padding:7px 16px;" target="_parent">Alle Verfahren ansehen</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="vorteile" class="sec--alt">
+  <div class="container">
+    <div class="sec-eyebrow">Stärken und Schwächen</div>
+    <h2 class="sec-title">Wo LCM glänzt, wo es an Grenzen kommt.</h2>
+    <p class="sec-sub">Ehrlich gegenübergestellt, damit ihr das passende Verfahren für euer Bauteil wählt.</p>
+    <div class="pm-grid">
+      <div class="pm-card pm-card--plus">
+        <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Stärken</h3>
+        <ul class="pm-list">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Echte technische Keramik, hochdicht und voll belastbar</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Extrem hitze-, verschleiß- und korrosionsbeständig</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Feine Details und komplexe Geometrien</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Isotropes Gefüge wie konventionelle Keramik</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Biokompatible Werkstoffe für Medizin und Dental</li>
+        </ul>
+      </div>
+      <div class="pm-card pm-card--minus">
+        <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#004fcd" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Grenzen</h3>
+        <ul class="pm-list">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#004fcd" stroke-width="3"><line x1="5" y1="12" x2="19" y2="12"/></svg> Keramik ist hart, aber spröde und schlagempfindlich</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#004fcd" stroke-width="3"><line x1="5" y1="12" x2="19" y2="12"/></svg> Schrumpfung beim Sintern, muss eingeplant werden</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#004fcd" stroke-width="3"><line x1="5" y1="12" x2="19" y2="12"/></svg> Eher kleine bis mittlere Bauteile</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#004fcd" stroke-width="3"><line x1="5" y1="12" x2="19" y2="12"/></svg> Spezialverfahren, höhere Kosten und Vorlaufzeit</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#004fcd" stroke-width="3"><line x1="5" y1="12" x2="19" y2="12"/></svg> Nur sinnvoll, wenn echte Keramik gefordert ist</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="materialien" class="sec">
+  <div class="container">
+    <div class="sec-eyebrow">Werkstoffe</div>
+    <h2 class="sec-title">Über 20 Hochleistungskeramiken.</h2>
+    <p class="sec-sub">Von den Klassikern Aluminiumoxid und Zirkonoxid bis zu Spezialkeramiken für Thermik, Elektronik und Medizin. Eine Auswahl:</p>
+    <div class="chips">
+      <span class="mchip">Aluminiumoxid (Al₂O₃)</span>
+      <span class="mchip">Zirkonoxid (ZrO₂)</span>
+      <span class="mchip">ATZ (biokompatibel)</span>
+      <span class="mchip">Siliziumnitrid (Si₃N₄)</span>
+      <span class="mchip">Aluminiumnitrid (AlN)</span>
+      <span class="mchip">Calciumphosphat (resorbierbar)</span>
+      <a href="https://www.3ddrucklife.de/3ddruckmaterial/keramik" class="mchip" target="_parent" style="background:var(--blue-soft);border-color:#c0cffe;color:var(--blue-dark);">Keramik-Materialseite →</a>
+    </div>
+    <div class="blog-link-box">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="13"/></svg>
+      <div>
+        <p>Aluminiumoxid ist der harte, isolierende Allrounder, Zirkonoxid besonders fest und zäh (bis ~650 MPa), ATZ vereint beide und ist biokompatibel. Aluminiumnitrid leitet Wärme, Calciumphosphat ist im Körper resorbierbar. Welche Keramik passt, klären wir im Detail.</p>
+        <a href="https://www.3ddrucklife.de/3ddruckmaterial/keramik" class="btn btn--outline" style="margin-top:10px;font-size:13px;padding:7px 16px;" target="_parent">Zur Keramik-Materialseite</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="techdaten" class="sec--alt">
+  <div class="container">
+    <div class="sec-eyebrow">Technische Daten</div>
+    <h2 class="sec-title">Eigenschaften auf einen Blick.</h2>
+    <p class="sec-sub">Richtwerte für den LCM-Keramikdruck. Die konkreten Werte hängen von Keramik und Bauteil ab.</p>
+    <div class="tech-table-wrap">
+      <table class="tech-table">
+        <thead><tr><th>Parameter</th><th>Richtwert</th><th>Hinweis</th></tr></thead>
+        <tbody>
+          <tr><td>Min. Detailgröße</td><td><span class="tval">ab ca. 100 µm</span></td><td>Feine, komplexe Strukturen möglich</td></tr>
+          <tr><td>Dichte (gesintert)</td><td><span class="tval">bis 99,4–99,6 %</span></td><td>Nahezu volldicht wie konventionelle Keramik</td></tr>
+          <tr><td>Biegefestigkeit Aluminiumoxid</td><td><span class="tval">~ 430 MPa</span></td><td>4-Punkt-Biegung</td></tr>
+          <tr><td>Biegefestigkeit Zirkonoxid</td><td><span class="tval">~ 650 MPa</span></td><td>Hohe Festigkeit und Zähigkeit</td></tr>
+          <tr><td>Oberflächenrauheit</td><td>Ra ~ 0,4–0,6 µm</td><td>Alumina feiner, Zirkonoxid etwas rauer</td></tr>
+          <tr><td>Sinterschrumpfung</td><td>eingeplant / kompensiert</td><td>Bauteil schrumpft, wird vorher skaliert</td></tr>
+          <tr><td>Bauteilgröße</td><td>klein bis mittel</td><td>Für kompakte technische Keramikteile</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="blog-link-box">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      <div>
+        <p>Weil Keramik beim Sintern schrumpft, planen wir die Maßänderung von Anfang an ein. Für enge Passungen kombinieren wir bei Bedarf mit anschließender Hartbearbeitung. Wir beraten euch zur Auslegung.</p>
+        <a href="mailto:info@3ddrucklife.de?subject=Beratungsanfrage LCM Keramik-3D-Druck" class="btn btn--outline" style="margin-top:10px;font-size:13px;padding:7px 16px;" target="_parent">Beratung anfragen</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="anwendungen" class="sec">
+  <div class="container">
+    <div class="sec-eyebrow">Anwendungsbereiche</div>
+    <h2 class="sec-title">Wofür LCM besonders gut geeignet ist.</h2>
+    <p class="sec-sub">Überall dort, wo Härte, Hitze, Verschleiß oder Biokompatibilität einer echten Keramik gefragt sind.</p>
+    <div class="use-grid">
+      <div class="ucard">
+        <div class="ucard__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <div class="ucard__title">Luftfahrt & Hochtemperatur</div>
+        <p>Bauteile für heiße, aggressive Umgebungen, in denen Metall an Grenzen stößt.</p>
+      </div>
+      <div class="ucard">
+        <div class="ucard__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg></div>
+        <div class="ucard__title">Halbleiter & Elektronik</div>
+        <p>Isolatoren und Wärmemanagement, etwa mit Aluminiumnitrid für die Kühlung.</p>
+      </div>
+      <div class="ucard">
+        <div class="ucard__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+        <div class="ucard__title">Dental & Medizin</div>
+        <p>Zirkonoxid und ATZ für biokompatible Implantate und dentale Anwendungen.</p>
+      </div>
+      <div class="ucard">
+        <div class="ucard__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <div class="ucard__title">Verschleiß- & Isolierteile</div>
+        <p>Harte, abriebfeste und elektrisch isolierende Bauteile für den Maschinenbau.</p>
+      </div>
+    </div>
+    <div class="blog-link-box">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      <div>
+        <p>Kein 3D-Modell für euer Keramikbauteil? Wir konstruieren es im CAD, inklusive der nötigen Auslegung für das Sintern.</p>
+        <a href="https://www.3ddrucklife.de/leistung/cad-datei-zeichenbuero" class="btn btn--outline" style="margin-top:10px;font-size:13px;padding:7px 16px;" target="_parent">CAD &amp; Konstruktion</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="grenzen" class="sec">
+  <div class="container">
+    <div class="sec-eyebrow">Verfahrenswahl</div>
+    <h2 class="sec-title">Wann ist LCM nicht die beste Wahl?</h2>
+    <div style="max-width:820px;">
+      <div class="callout">
+        <div class="callout__title">Grenzen kennen, bevor man bestellt</div>
+        <p>LCM lohnt sich nur, wenn wirklich eine technische Keramik gefordert ist, also Härte, Hitze- oder Chemikalienbeständigkeit auf Keramikniveau. Für zähe, schlagbelastete Teile ist Metall (SLM) meist besser, da Keramik spröde ist. Reicht ein belastbarer Kunststoff, sind SLS, MJF oder FDM deutlich günstiger und schneller. Und für sehr große Bauteile stößt LCM an Grenzen. Wir ordnen euer Projekt ehrlich ein.</p>
+        <div class="callout__links">
+          <a href="https://www.3ddrucklife.de/slm" class="callout__link" target="_parent">Metall (SLM) ansehen</a>
+          <a href="https://www.3ddrucklife.de/sls" class="callout__link" target="_parent">SLS ansehen</a>
+          <a href="https://www.3ddrucklife.de/lgm" class="callout__link" target="_parent">Glas (LGM) ansehen</a>
+          <a href="https://www.3ddrucklife.de/verfahren" class="callout__link" target="_parent">Alle Verfahren</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="querverweise" style="max-width:1100px;margin:40px auto;padding:24px 28px;border:1px solid #eee;border-radius:14px;background:#fff8f2;font-family:Lato,sans-serif;font-size:15px;line-height:1.8;color:#1a1a1a"><div style="font-weight:900;font-size:18px;margin-bottom:8px">Passende Nachbearbeitung</div><div><a href="https://www.3ddrucklife.de/polieren-hochglanz" target="_parent" style="color:#ff7800;font-weight:700;text-decoration:none">Hochglanzpolieren</a> · <a href="https://www.3ddrucklife.de/versiegelung" target="_parent" style="color:#ff7800;font-weight:700;text-decoration:none">Versiegelung</a> · <a href="https://www.3ddrucklife.de/nachbearbeitung" target="_parent" style="color:#ff7800;font-weight:700;text-decoration:none">alle 28 Methoden</a> · <a href="https://www.3ddrucklife.de/3ddruckmaterial" target="_parent" style="color:#ff7800;font-weight:700;text-decoration:none">alle Materialien</a></div></section>
+<section id="faq" class="sec--alt">
+  <div class="container">
+    <div class="sec-eyebrow">Häufige Fragen</div>
+    <h2 class="sec-title">Was Kunden uns oft fragen.</h2>
+    <p class="sec-sub" style="margin-bottom:24px;">Zum LCM-Keramikdruck, zu Materialien, Eigenschaften und Ablauf.</p>
+    <div class="faq-list">
+      <div class="faq-group-label">Über das LCM-Verfahren</div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Ist das echte Keramik oder nur keramikgefüllter Kunststoff?<svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button><div class="faq-a">Es ist echte, vollwertige technische Keramik. Der gedruckte Grünteil enthält zwar noch Bindemittel, dieses wird aber beim Entbindern vollständig ausgetrieben. Beim Sintern verschmilzt das Keramikpulver zu einem dichten Bauteil mit Eigenschaften auf dem Niveau konventionell geformter Keramik.</div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Wie fest und dicht sind LCM-Keramikteile?<svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button><div class="faq-a">Sehr dicht: Aluminiumoxid erreicht über 99,4 %, Zirkonoxid über 99,6 % der theoretischen Dichte. Die Biegefestigkeit liegt bei etwa 430 MPa (Aluminiumoxid) bzw. rund 650 MPa (Zirkonoxid). Das Gefüge ist isotrop, also in alle Richtungen gleichmäßig belastbar.</div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Was bedeutet die Schrumpfung beim Sintern für mein Bauteil?<svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button><div class="faq-a">Beim Sintern verdichtet sich die Keramik und schrumpft dabei deutlich. Das ist normal und wird eingeplant: Das Bauteil wird vor dem Druck entsprechend vergrößert, damit es nach dem Sintern das gewünschte Endmaß hat. Für enge Passungen ergänzen wir bei Bedarf eine Hartbearbeitung.</div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Welche Keramik soll ich wählen?<svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button><div class="faq-a">Aluminiumoxid ist der harte, elektrisch isolierende Allrounder. Zirkonoxid ist fester und zäher, gut für mechanisch belastete und dentale Teile. ATZ vereint beide und ist biokompatibel. Aluminiumnitrid leitet Wärme, Calciumphosphat ist im Körper resorbierbar. Wir beraten euch nach Anwendung.</div></div>
+      <div class="faq-group-label">Anwendung und Ablauf</div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Wofür wird der Keramik-3D-Druck eingesetzt?<svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button><div class="faq-a">Typisch sind Bauteile für Luftfahrt und Hochtemperatur, Halbleiter und Elektronik (Isolatoren, Wärmemanagement), Dental und Medizin (Zirkonoxid, ATZ, resorbierbare Implantate) sowie harte Verschleiß- und Isolierteile im Maschinenbau. Möglich sind Geometrien, die durch Pressen oder Fräsen nicht machbar wären.</div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Wie läuft eine Anfrage ab?<svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button><div class="faq-a">Keramikbauteile sind sehr projektspezifisch, daher läuft die Anfrage direkt über uns. Schickt uns eure 3D-Datei oder Anforderung, dann prüfen wir Keramik, Machbarkeit, Sinterauslegung und Toleranzen und erstellen ein Angebot. Habt ihr keine Datei, konstruieren wir das Bauteil mit.</div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Kann man Keramikteile nachbearbeiten?<svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button><div class="faq-a">Ja, für enge Passungen und Funktionsflächen ist eine Hartbearbeitung (Schleifen, Läppen) nach dem Sintern möglich. Da Keramik sehr hart ist, ist das aufwendiger als bei Metall, wir planen es gezielt ein, wo es nötig ist.</div></div>
+      <div class="faq-group-label">3D-Druck allgemein</div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Druckt ihr auch Glas oder Metall?<svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button><div class="faq-a">Ja. Für transparente Bauteile aus Quarzglas gibt es das eng verwandte Verfahren <a href="https://www.3ddrucklife.de/lgm" target="_parent">LGM (Glas)</a>. Für Metall bieten wir den <a href="https://www.3ddrucklife.de/slm" target="_parent">Metall-3D-Druck (SLM)</a>. Eine Übersicht findet ihr auf der <a href="https://www.3ddrucklife.de/verfahren" target="_parent">Verfahren-Seite</a>.</div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Bietet ihr auch andere Verfahren an?<svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button><div class="faq-a">Ja. Wir fertigen mit allen wichtigen 3D-Druck-Verfahren aus einer Hand. Kunststoff: <a href="https://www.3ddrucklife.de/fdm" target="_parent">FDM</a>, <a href="https://www.3ddrucklife.de/sls" target="_parent">SLS</a>, <a href="https://www.3ddrucklife.de/mjf" target="_parent">MJF</a>. Faserverbund: <a href="https://www.3ddrucklife.de/cff" target="_parent">CFF (Endlosfaser)</a>. Resin: <a href="https://www.3ddrucklife.de/sla" target="_parent">SLA</a>, <a href="https://www.3ddrucklife.de/polyjet" target="_parent">PolyJet</a>, <a href="https://www.3ddrucklife.de/mikro" target="_parent">Mikro-3D-Druck</a>. Metall: <a href="https://www.3ddrucklife.de/slm" target="_parent">SLM</a>. Keramik &amp; Glas: <strong>LCM</strong>, <a href="https://www.3ddrucklife.de/lgm" target="_parent">LGM</a>. Welches am besten passt, zeigt die <a href="https://www.3ddrucklife.de/verfahren" target="_parent">Verfahren-Übersicht</a> mit Entscheidungshilfe.</div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Helft ihr auch bei der Konstruktion?<svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button><div class="faq-a">Ja. Wir übernehmen CAD-Konstruktion und legen das Bauteil fertigungs- und sintergerecht aus, sodass ihr auch ohne fertige Datei zu eurem Keramikbauteil kommt.</div></div>
+    </div>
+  </div>
+</section>
+<section class="sec">
+  <div class="container">
+    <div class="sec-eyebrow">Alle Verfahren</div>
+    <h2 class="sec-title" style="margin-bottom:6px;">Passt ein anderes Verfahren besser?</h2>
+    <p class="sec-sub">Wir fertigen mit allen wichtigen 3D-Druck-Verfahren, aus einer Hand. Vergleicht in Ruhe und findet das richtige für euer Bauteil.</p>
+    <div class="chips">
+      <a href="https://www.3ddrucklife.de/verfahren" class="mchip" style="background:var(--blue-soft);border-color:#c0cffe;color:var(--blue-dark);" target="_parent">Alle Verfahren im Überblick</a>
+      <a href="https://www.3ddrucklife.de/fdm" class="mchip" target="_parent">FDM</a>
+      <a href="https://www.3ddrucklife.de/sls" class="mchip" target="_parent">SLS</a>
+      <a href="https://www.3ddrucklife.de/mjf" class="mchip" target="_parent">MJF</a>
+      <a href="https://www.3ddrucklife.de/cff" class="mchip" target="_parent">CFF</a>
+      <a href="https://www.3ddrucklife.de/sla" class="mchip" target="_parent">SLA</a>
+      <a href="https://www.3ddrucklife.de/polyjet" class="mchip" target="_parent">PolyJet</a>
+      <a href="https://www.3ddrucklife.de/mikro" class="mchip" target="_parent">Mikro</a>
+      <a href="https://www.3ddrucklife.de/slm" class="mchip" target="_parent">Metall (SLM)</a>
+      <a href="https://www.3ddrucklife.de/lgm" class="mchip" target="_parent">Glas (LGM)</a>
+    </div>
+  </div>
+</section>
+<div class="cta-wrap">
+  <div class="container">
+    <div class="cta-split">
+      <div class="cta-left">
+        <div class="cta-left__eyebrow">3D DRUCK LIFE</div>
+        <div class="cta-left__title">Keramikbauteil-Projekt anfragen</div>
+        <p class="cta-left__text">Keramikbauteile sind projektspezifisch. Schickt uns eure Datei oder Anforderung, dann prüfen wir Keramik, Machbarkeit und Auslegung.</p>
+        <div class="btn-row">
+          <a href="mailto:info@3ddrucklife.de?subject=Projektanfrage LCM Keramik-3D-Druck" class="btn btn--white" target="_parent">Projekt anfragen</a>
+          <a href="mailto:info@3ddrucklife.de?subject=Beratungsanfrage LCM Keramik-3D-Druck" class="btn btn--white-outline">Beratung anfragen</a>
+        </div>
+      </div>
+      <div class="cta-right">
+        <div class="cta-right__label">Direktkontakt</div>
+        <div class="contact-row"><div class="contact-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.64a16 16 0 0 0 5.55 5.55l.83-.83a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><span><a href="tel:+4917664056860">+49 176 64056860</a></span></div>
+        <div class="contact-row"><div class="contact-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><span><a href="mailto:Info@3ddrucklife.de">Info@3ddrucklife.de</a></span></div>
+        <div class="contact-row"><div class="contact-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div><span><a href="https://wa.me/4917664056860" target="_parent">WhatsApp schreiben</a></span></div>
+        <div style="margin-top:8px;padding-top:16px;border-top:1px solid var(--line);"><p style="font-size:13px;color:var(--ink-soft);">Mo–Fr erreichbar · Zweibrücken, Deutschland</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    document.querySelectorAll('.faq-q').forEach(b => { b.setAttribute('aria-expanded','false'); b.nextElementSibling.style.display='none'; });
+    if (!open) { btn.setAttribute('aria-expanded','true'); btn.nextElementSibling.style.display='block'; }
+  });
+});
+const secs = document.querySelectorAll('section[id]');
+const links = document.querySelectorAll('.toc-link');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) links.forEach(l => l.classList.toggle('active', l.dataset.s === e.target.id)); });
+}, { rootMargin: '-50px 0px -60% 0px' });
+secs.forEach(s => obs.observe(s));
+links.forEach(l => l.addEventListener('click', e => { e.preventDefault(); document.getElementById(l.dataset.s)?.scrollIntoView({behavior:'smooth'}); }));
+</script>
+</body>
+</html>
